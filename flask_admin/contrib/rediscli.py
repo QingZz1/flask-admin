@@ -2,8 +2,8 @@ import logging
 import shlex
 import typing as t
 
-from flask import request
-from markupsafe import Markup
+from flask import Markup, request
+from markupsafe import escape
 
 from flask_admin._types import T_REDIS
 from flask_admin.babel import gettext
@@ -18,6 +18,15 @@ class CommandError(Exception):
     """
     RedisCli error exception.
     """
+
+    def __init__(self, message, url=None):
+        self.message = message
+        self.url = url
+
+        if url:
+            self.message = Markup(f"{escape(message)} (URL: {url})")
+        else:
+            self.message = Markup(message)
 
     pass
 
