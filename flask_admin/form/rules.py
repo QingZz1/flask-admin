@@ -668,6 +668,12 @@ class RuleSet:
 
         return result
 
+    def _render(self, template_name: str, context: dict) -> str:
+        with self._css_file.open("rb") as f:
+            data = f.read()
+
+        return self._theme.render(template_name, context, data)
+
     def __iter__(self) -> Generator[BaseRule, None, None]:
         """
         Iterate through registered rules.
