@@ -857,7 +857,6 @@ class Admin:
         """
         self.app = app
         self._validate_admin_host_and_subdomain()
-
         self._init_extension()
 
         # Register Index view
