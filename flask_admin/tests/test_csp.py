@@ -20,6 +20,7 @@ def admin(app, babel, nonce):
     yield admin
 
 
+@pytest.mark.filterwarnings("ignore:unclosed file:ResourceWarning")
 def test_csp_nonces_injected(app, admin, nonce):
     client = app.test_client()
     rv = client.get("/admin/")

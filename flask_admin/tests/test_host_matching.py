@@ -109,6 +109,7 @@ def test_mounting_on_subdomain_and_host_is_rejected(
 
 
 @pytest.mark.parametrize("initialise_using_init_app", [True, False])
+@pytest.mark.filterwarnings("ignore:unclosed file:ResourceWarning")
 def test_mounting_on_host(app, babel, initialise_using_init_app):
     admin = init_admin(
         app,
